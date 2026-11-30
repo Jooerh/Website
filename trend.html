@@ -1069,7 +1069,9 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
 // build.py writes the All five view into the page (readers without scripts see it) and the data as #replay-data
 // (marketing/replay writes replay.json; views.py check_shape guards what it may hold). This adds the line that draws itself
 // in on first view, the day bars, the six views, the Trades tab, a readout on hover or tap, and Replay. From Nov 20 2026 it
-// also asks the replay server for the newest session's file (below, "the daily data").
+// also asks the replay server for the newest session's file (below, "the daily data"). The chart is a window of about
+// ten days that pans across the loaded series (the last 30 trade-days, or 60 when a view has that many) and loops.
+// Replay draws that series oldest-first and steps the figures with each day.
 (function () {
   var root = document.getElementById('replay'), tag = document.getElementById('replay-data');
   if (!root || !tag) return;
@@ -1122,7 +1124,18 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
   }
 
   var view = 'all', anim = 0;           // anim: a new view or a new count stops a count still running
+  var playGen = 0, playing = false, shown = -1;
+  var hover = 0, pointers = 0, idleUntil = 0, scrolling = false, wantScroll = null, autoLast = 0, endAt = 0, autoRaf = 0;
+  var PAN_MS = 10000, END_HOLD = 3000, IDLE_MS = 1500;   // cross the series, then hold ~3s on the newest days
+  function stopPlay() {
+    playGen++;
+    playing = false;
+    shown = -1;
+    root.classList.remove('rp-replaying');
+  }
+  function userBusy(now) { return !!(hover || pointers || playing || (idleUntil && now < idleUntil)); }
   function render(k) {
+    stopPlay();
     view = k; anim++;
     var v = data.views[k], f = figs(v);
     $$('.rp-chip').forEach(function (b) { var on = b.getAttribute('data-view') === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -1141,13 +1154,44 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     var a = $('.rp-board');
     if (a) a.setAttribute('href', 'stratboard.html#calc?m=' + MIX[k]);
     chart(v);
+    endAt = 0;
+    setScroll(0);
   }
 
-  // the line: the running net of the view's days, oldest on the left, from $0; under it a bar a day
+  // the line: the running net of the view's days, oldest on the left, from $0; under it a bar a day.
+  // Wider than the card, so the card shows a window and can scroll. Every loaded day stays in the line
+  // (30 trade-days from the replay worker today; the window logic also covers 60 when a view has them).
+  function mountScroll() {
+    var chart = $('.rp-chart');
+    if (!chart || $('.rp-scroller')) return $('.rp-scroller');
+    var scale = $('.rp-scale');
+    var sc = document.createElement('div');
+    sc.className = 'rp-scroller';
+    if (chart.hasAttribute('tabindex')) { sc.tabIndex = chart.tabIndex; chart.removeAttribute('tabindex'); }
+    ['role', 'aria-label'].forEach(function (a) { if (chart.hasAttribute(a)) { sc.setAttribute(a, chart.getAttribute(a)); chart.removeAttribute(a); } });
+    while (chart.firstChild) sc.appendChild(chart.firstChild);
+    chart.appendChild(sc);
+    if (scale) chart.appendChild(scale);   // stays put over the window; a translated scale inside the scroller grows scrollWidth forever
+    return sc;
+  }
+  function scrollerEl() { return $('.rp-scroller') || $('.rp-chart'); }
   function chart(v) {
-    var svg = $('.rp-svg'), W = Math.max(280, Math.round(svg.getBoundingClientRect().width) || 600), H = 180;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var host = mountScroll(), svg = $('.rp-svg'), H = 180;
+    var viewW = Math.max(280, Math.round((host && host.clientWidth) || 600));
     var days = v.days.slice().reverse(), n = days.length, cum = [0], i;
+    var visible = n > 8 ? Math.min(10, n - 1) : Math.max(n, 1);
+    var wide = n > visible;
+    var W = wide ? Math.round(viewW * n / visible) : viewW;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.style.width = wide ? W + 'px' : '';
+    svg.style.maxWidth = wide ? 'none' : '';
+    var plot = $('.rp-plot'); if (plot) plot.style.width = wide ? W + 'px' : '';
+    var datesEl = $('.rp-dates');
+    if (datesEl) {
+      datesEl.style.width = wide ? W + 'px' : '';
+      datesEl.style.marginLeft = wide ? '0' : '';
+      datesEl.style.marginRight = wide ? '0' : '';
+    }
     for (i = 0; i < n; i++) cum.push(cum[i] + days[i].net);
     var lo = Math.min.apply(null, cum), hi = Math.max.apply(null, cum), top = 14, bot = 112, span = (hi - lo) || 1;
     var grid = n ? [hi, lo].filter(function (c, k, a) { return k === 0 || c !== a[0]; }) : [];
@@ -1176,7 +1220,8 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
       '<rect class="rp-hit" x="0" y="0" width="' + W + '" height="' + H + '"></rect>';
     var p = svg.querySelector('.rp-line');
     if (p && p.getTotalLength) p.style.setProperty('--len', Math.ceil(p.getTotalLength()));
-    svg._days = days; svg._slot = slot; svg._cum = cum; svg._y = y; svg._cx = cx; svg._W = W; svg._H = H;
+    svg._days = days; svg._slot = slot; svg._cum = cum; svg._y = y; svg._cx = cx; svg._W = W; svg._H = H; svg._line = line; svg._area = area; svg._bot = bot;
+    pinScale();
     // the dollar scale (the window's high, $0 when the line crosses it, its low) and the first, middle and last dates, as HTML
     // over the stretched SVG so the text keeps its shape (Nov 23 2026)
     var near = function (a, b) { return Math.abs(y(a) - y(b)) < 12; };       // $0 only where it clears the high and the low labels
@@ -1188,7 +1233,8 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     if (at >= 0 && at < n) card(at); else unpoint();
   }
 
-  // draw: the line runs in, the bars rise; counters count up on the first view and on Replay
+  // draw: the line runs in and the bars rise on the first view, and the counters ease once.
+  // Replay does not use that ease. It walks the days oldest-first (playReplay).
   function draw(count) {
     root.classList.remove('rp-drawn');
     void root.offsetWidth;
@@ -1214,6 +1260,161 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     }
     if (window.requestAnimationFrame) requestAnimationFrame(step); else step(1e9);
   }
+
+  // The old Replay eased every figure from 0 toward its aggregate (best is Math.max of the
+  // days, drawdown is the peak-to-trough max) and only retriggered the CSS dash on the
+  // finished path. Walk oldest-first instead, and land on the same strings figs() shows at rest.
+  function pinScale() {
+    var scale = $('.rp-scale'), plot = $('.rp-plot'), chart = $('.rp-chart');
+    if (!scale || !plot || !chart) return;
+    var top = plot.getBoundingClientRect().top - chart.getBoundingClientRect().top;
+    scale.style.transform = 'none';
+    scale.style.left = '0px';
+    scale.style.width = '76px';
+    scale.style.top = Math.max(0, top) + 'px';
+    scale.style.height = plot.getBoundingClientRect().height + 'px';
+  }
+  function setScroll(x) {
+    var host = scrollerEl();
+    if (!host) return;
+    var max = Math.max(0, host.scrollWidth - host.clientWidth);
+    var next = Math.max(0, Math.min(max, x));
+    wantScroll = next;
+    scrolling = true;
+    host.scrollLeft = next;
+    scrolling = false;
+    pinScale();
+  }
+  function followLead(x) {
+    var host = scrollerEl();
+    if (!host) return;
+    var view = host.clientWidth || 1;
+    setScroll(x - view * 0.72);
+  }
+  function paintFigs(reached) {
+    if (reached === shown) return;
+    shown = reached;
+    var svg = $('.rp-svg'), days = (svg && svg._days) || [], n = days.length, f;
+    if (!n || reached >= n) f = figs(data.views[view]);
+    else if (!reached) f = { net: [0, '$0'], green: [0, '0 of 0'], best: [0, '$0'], worst: [0, '$0'], dd: [0, '$0'], trades: [0, '0'] };
+    else {
+      var slice = days.slice(0, reached), nets = slice.map(function (x) { return x.net; });
+      var net = svg._cum[reached], green = nets.filter(function (x) { return x > 0; }).length;
+      var best = Math.max.apply(null, nets), worst = Math.min.apply(null, nets);
+      var run = 0, peak = 0, dd = 0, t;
+      for (t = 0; t < slice.length; t++) { run += slice[t].net; if (run > peak) peak = run; if (peak - run > dd) dd = peak - run; }
+      var trades = slice.reduce(function (a, x) { return a + x.n; }, 0);
+      f = {
+        net: [net, money(net)], green: [green, green + ' of ' + reached], best: [best, money(best)],
+        worst: [worst, money(worst)], dd: [-dd, money(-dd)], trades: [trades, String(trades)]
+      };
+    }
+    $$('.rp-fig').forEach(function (el) {
+      var key = el.getAttribute('data-fig');
+      if (f[key]) el.querySelector('b').textContent = f[key][1];
+    });
+  }
+  function reveal(pos) {
+    var svg = $('.rp-svg'), days = (svg && svg._days) || [], n = days.length;
+    if (!svg || !n) return;
+    pos = Math.max(0, Math.min(n, pos));
+    var reached = pos >= n ? n : Math.floor(pos);
+    function pt(i) {
+      if (i <= 0) return [0, svg._y(0)];
+      return [svg._cx(i - 1), svg._y(svg._cum[i])];
+    }
+    var seg = Math.min(n - 1, Math.floor(Math.min(pos, n - 0.0001)));
+    var ax, ay;
+    if (pos >= n) { var end = pt(n); ax = end[0]; ay = end[1]; }
+    else {
+      var a = pt(seg), b = pt(seg + 1), frac = pos - seg;
+      ax = a[0] + (b[0] - a[0]) * frac; ay = a[1] + (b[1] - a[1]) * frac;
+    }
+    var lastFull = pos >= n ? n : seg, parts = [], i, p;
+    for (i = 0; i <= lastFull; i++) { p = pt(i); parts.push((i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)); }
+    if (pos < n) parts.push('L' + ax.toFixed(1) + ' ' + ay.toFixed(1));
+    var d = parts.join(' '), line = svg.querySelector('.rp-line'), area = svg.querySelector('.rp-area'), bot = svg._bot || 112;
+    if (line) line.setAttribute('d', d);
+    if (area) area.setAttribute('d', d + ' L' + ax.toFixed(1) + ' ' + bot + ' L0 ' + bot + ' Z');
+    var dot = svg.querySelector('.rp-dot'), ring = svg.querySelector('.rp-ring');
+    if (dot) { dot.setAttribute('cx', ax.toFixed(1)); dot.setAttribute('cy', ay.toFixed(1)); }
+    if (ring) { ring.setAttribute('cx', ax.toFixed(1)); ring.setAttribute('cy', ay.toFixed(1)); }
+    $$('.rp-bar').forEach(function (b) { b.classList.toggle('in', +b.getAttribute('data-j') < reached); });
+    if (reached > 0) light(reached - 1); else light(-1);
+    paintFigs(reached);
+    followLead(ax);
+  }
+  function finishReplay(gen) {
+    if (gen !== playGen) return;
+    var svg = $('.rp-svg'), days = (svg && svg._days) || [];
+    reveal(days.length);
+    var lineEl = svg && svg.querySelector('.rp-line'), areaEl = svg && svg.querySelector('.rp-area');
+    if (lineEl && svg._line) lineEl.setAttribute('d', svg._line);
+    if (areaEl && svg._area) areaEl.setAttribute('d', svg._area);
+    if (lineEl && lineEl.getTotalLength) lineEl.style.setProperty('--len', Math.ceil(lineEl.getTotalLength()));
+    if (days.length) {
+      var x = svg._cx(days.length - 1), yv = svg._y(svg._cum[days.length]);
+      var dot = svg.querySelector('.rp-dot'), ring = svg.querySelector('.rp-ring');
+      if (dot) { dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', yv.toFixed(1)); }
+      if (ring) { ring.setAttribute('cx', x.toFixed(1)); ring.setAttribute('cy', yv.toFixed(1)); }
+      followLead(x);
+    }
+    $$('.rp-bar').forEach(function (b) { b.classList.add('in'); });
+    shown = -1; paintFigs(days.length);
+    light(-1);
+    root.classList.add('rp-drawn');
+    root.classList.remove('rp-replaying');
+    playing = false;
+    if (!reduced && days.length) endAt = performance.now() + END_HOLD;
+  }
+  function playReplay() {
+    anim++;
+    var gen = ++playGen;
+    playing = true;
+    shown = -1;
+    endAt = 0;
+    unpoint();
+    chart(data.views[view]);
+    root.classList.remove('rp-drawn');
+    root.classList.add('rp-replaying');
+    setScroll(0);
+    var n = (($('.rp-svg') || {})._days || []).length;
+    if (!n) { finishReplay(gen); return; }
+    var t0 = 0, dur = Math.max(900, n * 160);
+    function frame(t) {
+      if (gen !== playGen) return;
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      reveal(k * n);
+      if (k < 1) requestAnimationFrame(frame);
+      else finishReplay(gen);
+    }
+    if (window.requestAnimationFrame) requestAnimationFrame(frame); else finishReplay(gen);
+  }
+  function autoFrame(t) {
+    autoRaf = requestAnimationFrame(autoFrame);
+    var host = scrollerEl();
+    if (!host || reduced) { autoLast = t; return; }
+    var max = Math.max(0, host.scrollWidth - host.clientWidth);
+    if (playing || max < 2 || userBusy(t)) {
+      if (endAt && autoLast) endAt += t - autoLast;
+      autoLast = t;
+      return;
+    }
+    if (!autoLast) autoLast = t;
+    var dt = Math.min(48, t - autoLast);
+    autoLast = t;
+    if (host.scrollLeft >= max - 1) {
+      if (!endAt) endAt = t + END_HOLD;
+      else if (t >= endAt) { endAt = 0; setScroll(0); }
+      return;
+    }
+    endAt = 0;
+    var step = (max / PAN_MS) * dt;
+    if (host.scrollLeft + step >= max - 0.5) { setScroll(max); endAt = t + END_HOLD; }
+    else setScroll(host.scrollLeft + step);
+  }
+
 
   // the day card (Nov 23 2026): the date, the day, the running total to it and, for All five, each strategy's P&L that day,
   // from the strategies' own views in the file (each holds every day of its own in All five's window). When they don't add up to
@@ -1251,6 +1452,7 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     light(j);
   }
   function point(e) {
+    if (playing) return;
     var svg = $('.rp-svg'), days = svg._days || [];
     if (!days.length) return;
     var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / (r.width || 1) * (+svg.getAttribute('viewBox').split(' ')[2]);
@@ -1300,10 +1502,63 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
       $$('.rp-panel').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t; });
     });
   });
-  $('.rp-replay').addEventListener('click', function () { chart(data.views[view]); draw(true); });
-  var hit = $('.rp-chart');
-  hit.addEventListener('pointermove', point); hit.addEventListener('pointerdown', point);
-  hit.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') unpoint(); });     // a finger lifts: the card stays
+  $('.rp-replay').addEventListener('click', function () { playReplay(); });
+  var hit = scrollerEl();
+  var down = null, active = {};
+  function trackUp(e) {
+    if (!active[e.pointerId]) return;
+    delete active[e.pointerId];
+    pointers = Object.keys(active).length;
+    idleUntil = performance.now() + IDLE_MS;
+    if (down && e.pointerId === down.id) {
+      var moved = down.moved;
+      down = null;
+      hit.classList.remove('is-drag');
+      if (!moved && !playing) point(e);
+    }
+  }
+  hit.addEventListener('pointerdown', function (e) {
+    active[e.pointerId] = 1;
+    pointers = Object.keys(active).length;
+    if (e.pointerType === 'mouse' && e.button === 0) {
+      down = { id: e.pointerId, x: e.clientX, sl: hit.scrollLeft, moved: false };
+      try { hit.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    if (!playing) point(e);
+  });
+  hit.addEventListener('pointermove', function (e) {
+    if (down && e.pointerId === down.id) {
+      var dx = e.clientX - down.x;
+      if (Math.abs(dx) > 4) { down.moved = true; hit.classList.add('is-drag'); }
+      if (down.moved && !playing) { setScroll(down.sl - dx); return; }
+    }
+    if (!playing && !(down && down.moved)) point(e);
+  });
+  hit.addEventListener('pointerup', trackUp);
+  hit.addEventListener('pointercancel', trackUp);
+  window.addEventListener('pointerup', trackUp);
+  window.addEventListener('pointercancel', trackUp);
+  hit.addEventListener('mouseenter', function () { hover = 1; });
+  hit.addEventListener('mouseleave', function () { hover = 0; idleUntil = performance.now() + IDLE_MS; });
+  hit.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !(down && down.moved)) unpoint(); });     // a finger lifts: the card stays
+  hit.addEventListener('wheel', function (e) {
+    var max = Math.max(0, hit.scrollWidth - hit.clientWidth);
+    if (max < 2) return;
+    var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? hit.clientWidth : 1;
+    var dx = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * unit;
+    if (!dx) return;
+    e.preventDefault();
+    if (!playing) setScroll(hit.scrollLeft + dx);
+    idleUntil = performance.now() + IDLE_MS;
+  }, { passive: false });
+  hit.addEventListener('scroll', function () {
+    pinScale();
+    // Our own scrollLeft writes set wantScroll first. A scroll that lands somewhere else is the user
+    // (scrollbar, touch momentum), which should hold the auto-pan. A write that echoes our value must not.
+    if (wantScroll !== null && Math.abs(hit.scrollLeft - wantScroll) <= 2) return;
+    wantScroll = hit.scrollLeft;
+    idleUntil = performance.now() + IDLE_MS;
+  });
   document.addEventListener('pointerdown', function (e) { if (at >= 0 && !hit.contains(e.target) && !$('.rp-days').contains(e.target)) unpoint(); });
   hit.addEventListener('keydown', function (e) {
     var n = ($('.rp-svg')._days || []).length, j = at, k = e.key;
@@ -1323,8 +1578,20 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     var t = e.target.closest ? e.target.closest('tr') : null, n = ($('.rp-svg')._days || []).length;
     if (t) card(n - 1 - +t.getAttribute('data-i'));
   });
-  var wide = 0;
-  window.addEventListener('resize', function () { clearTimeout(wide); wide = setTimeout(function () { chart(data.views[view]); root.classList.add('rp-drawn'); }, 150); });
+  var wideTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(wideTimer);
+    wideTimer = setTimeout(function () {
+      if (playing) return;
+      var host = scrollerEl();
+      var max0 = Math.max(1, host.scrollWidth - host.clientWidth);
+      var ratio = host.scrollLeft / max0;
+      chart(data.views[view]);
+      root.classList.add('rp-drawn');
+      setScroll(ratio * Math.max(0, host.scrollWidth - host.clientWidth));
+    }, 150);
+  });
+  if (!reduced) autoRaf = requestAnimationFrame(autoFrame);
 
   // the daily data (Nov 20 2026): after each session the nightly re-run and marketing/replay/daily put that session's file
   // on the replay server. The page shows it when it is well formed and runs past the file the page was built with, and
