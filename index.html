@@ -505,9 +505,9 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     });
     if (L) {   // today's code is from Prop Deals, which links to the firm's own page
       src.appendChild(document.createTextNode('. The code is from '));
-      var dl = el('a', '', 'Prop Deals'); dl.href = F.id + '-promo-code.html'; src.appendChild(dl);
-      src.appendChild(document.createTextNode(', which reads ' + F.name + '’s site every 6 hours. Firms change rules and prices often, so check before you buy. Not affiliated with ' + F.name + '.'));
-    } else src.appendChild(document.createTextNode('. ' + F.promo + ' Firms change rules and prices often, so check before you buy. Not affiliated with ' + F.name + '.'));
+      var dl = el('a', '', 'Prop Deals'); dl.href = (F.id === 'fundednext' || F.id === 'etf') ? F.id + '-promo-code.html' : '/prop-deals'; src.appendChild(dl);
+      src.appendChild(document.createTextNode(', which reads ' + F.name + '’s site every 6 hours. Firms change rules and prices often, so check before you buy.' + (F.id === 'fundednext' || F.id === 'etf' ? '' : ' Not affiliated with ' + F.name + '.')));
+    } else src.appendChild(document.createTextNode('. ' + F.promo + ' Firms change rules and prices often, so check before you buy.' + (F.id === 'fundednext' || F.id === 'etf' ? '' : ' Not affiliated with ' + F.name + '.')));
     box.appendChild(src);
     if (S.optNote) box.insertBefore(el('p', 'cf-note', S.optNote), box.firstChild);
     limits();
