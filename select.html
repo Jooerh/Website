@@ -1053,8 +1053,8 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
 // (marketing/replay writes replay.json; views.py check_shape guards what it may hold). This adds the line that draws itself
 // in on first view, the day bars, the six views, the Trades tab, a readout on hover or tap, and Replay. From Nov 20 2026 it
 // also asks the replay server for the newest session's file (below, "the daily data"). The chart is a window of about
-// ten days that pans across the loaded series (the last 30 trade-days, or 60 when a view has that many) and loops.
-// Replay draws that series oldest-first and steps the figures with each day.
+// about eight days (six on a phone) that pans across the loaded series and, at the right end, zooms out to the
+// whole series, holds, then zooms back to the start and loops. Replay draws oldest-first and steps the figures.
 (function () {
   var root = document.getElementById('replay'), tag = document.getElementById('replay-data');
   if (!root || !tag) return;
@@ -1109,8 +1109,10 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
   var view = 'all', anim = 0;           // anim: a new view or a new count stops a count still running
   var playGen = 0, playing = false, shown = -1;
   var hover = 0, pointers = 0, idleUntil = 0, scrolling = false, wantScroll = null, autoLast = 0, endAt = 0, autoRaf = 0;
-  var PAN_MS = 10000, END_HOLD = 3000, IDLE_MS = 1500;   // cross the series, then hold ~3s on the newest days
+  var PAN_MS = 10000, END_HOLD = 3000, IDLE_MS = 1500;   // cross the series; the full view then holds on its own
+  var ZOOM_MS = 800, FULL_HOLD = 3500;   // zoom out to every day, hold 3.5s, zoom back into the tight window
   var axisLo = null, axisHi = null;   // eased dollar range of the days on screen
+  var phase = 'pan', phaseAt = 0;     // pan, out, hold, in
   function stopPlay() {
     playGen++;
     playing = false;
@@ -1171,15 +1173,21 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     }
     return { x: 0, c: 0, day: 0 };
   }
+  function viewBounds(svg) {
+    if (svg._zoom && svg._vb) return { left: svg._vb.x, right: svg._vb.x + svg._vb.w };
+    var host = scrollerEl();
+    return { left: host.scrollLeft, right: host.scrollLeft + (host.clientWidth || svg._viewW || 1) };
+  }
   function leadingX(svg) {
-    var host = scrollerEl(), n = svg._days.length;
-    var right = host.scrollLeft + host.clientWidth - 22;
+    var b = viewBounds(svg), n = svg._days.length;
+    var full = b.right - b.left >= svg._W - 2;
+    var right = b.right - (full ? 4 : 22);
     return Math.max(svg._cx(0), Math.min(svg._cx(n - 1), right));
   }
   // Dollar range of the points inside the window (and, while replaying, only up to the drawn tip).
   // A little padding, a floor so a flat stretch does not turn into a cliff, and $0 when it is close.
   function targetAxis(svg, limitX) {
-    var host = scrollerEl(), left = host.scrollLeft, right = left + host.clientWidth;
+    var box = viewBounds(svg), left = box.left, right = box.right;
     var n = svg._days.length, vals = [], i, p;
     function add(x, c) {
       if (limitX != null && x > limitX + 0.5) return;
@@ -1225,13 +1233,14 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
   function paintDates(svg) {
     var el = $('.rp-dates'), host = scrollerEl(), days = svg._days, n = days.length, i, a = 0, b = n - 1;
     if (!el || !n) return;
-    var left = host.scrollLeft, right = left + host.clientWidth;
-    for (i = 0; i < n; i++) if (svg._cx(i) >= left + 4) { a = i; break; }
-    for (i = n - 1; i >= 0; i--) if (svg._cx(i) <= right - 4) { b = i; break; }
+    var box = viewBounds(svg);
+    for (i = 0; i < n; i++) if (svg._cx(i) >= box.left + 4) { a = i; break; }
+    for (i = n - 1; i >= 0; i--) if (svg._cx(i) <= box.right - 4) { b = i; break; }
     function pin(day, x) {
       return '<span style="left:' + Math.round(x) + 'px;right:auto;transform:none">' + dayLabel(days[day].d) + '</span>';
     }
-    el.innerHTML = pin(a, left + 8) + (b !== a ? pin(b, right - 72) : '');
+    if (svg._zoom) el.innerHTML = pin(a, 8) + (b !== a ? pin(b, Math.max(90, (svg._viewW || 280) - 88)) : '');
+    else el.innerHTML = pin(a, box.left + 8) + (b !== a ? pin(b, box.right - 72) : '');
   }
   function placeMarker(svg, x, y, cents, day) {
     var dot = svg.querySelector('.rp-dot'), ring = svg.querySelector('.rp-ring');
@@ -1246,7 +1255,8 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     pill.querySelector('span').textContent = dayLabel(days[Math.max(0, Math.min(days.length - 1, idx))].d);
     pill.hidden = false;
     var cr = chart.getBoundingClientRect(), vr = svg.getBoundingClientRect();
-    var px = vr.left - cr.left + x * (vr.width / (svg._W || vr.width || 1));
+    var vb = svg._vb || { x: 0, w: svg._W || vr.width || 1 };
+    var px = vr.left - cr.left + (x - vb.x) / (vb.w || 1) * vr.width;
     var py = vr.top - cr.top + y * (vr.height / (svg._H || vr.height || 1));
     var pw = pill.offsetWidth, ph = pill.offsetHeight, gap = 12;
     var left = px + gap, top = py - ph / 2;
@@ -1305,10 +1315,12 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
   }
   function scrollerEl() { return $('.rp-scroller') || $('.rp-chart'); }
   function chart(v) {
+    phase = 'pan';
+    root.setAttribute('data-zoom', 'pan');
     var host = mountScroll(), svg = $('.rp-svg'), H = 180;
     var viewW = Math.max(280, Math.round((host && host.clientWidth) || 600));
     var days = v.days.slice().reverse(), n = days.length, cum = [0], i;
-    var visible = visibleDays(n);
+    var visible = reduced ? n : visibleDays(n);
     var wide = n > visible;
     var W = wide ? Math.round(viewW * n / visible) : viewW;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
@@ -1343,7 +1355,8 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
       (n ? '<circle class="rp-ring" cx="0" cy="0" r="5"></circle><circle class="rp-dot ' + (up ? 'up' : 'down') + '" cx="0" cy="0" r="4"></circle>' : '') +
       '<line class="rp-guide off" x1="0" x2="0" y1="0" y2="' + H + '"></line><circle class="rp-pt off" cx="0" cy="0" r="4.5"></circle>' +
       '<rect class="rp-hit" x="0" y="0" width="' + W + '" height="' + H + '"></rect>';
-    svg._days = days; svg._slot = slot; svg._cum = cum; svg._cx = cx; svg._W = W; svg._H = H; svg._y = yMap;
+    svg._days = days; svg._slot = slot; svg._cum = cum; svg._cx = cx; svg._W = W; svg._H = H; svg._viewW = viewW; svg._y = yMap;
+    svg._zoom = false; svg._vb = { x: 0, w: W };
     axisLo = null; axisHi = null;
     pinScale();
     syncView(16, true);
@@ -1359,6 +1372,47 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     paintDates(svg);
     var edge = sampleAt(svg, leadingX(svg));
     placeMarker(svg, edge.x, yMap(edge.c), edge.c, edge.day < 0 ? 0 : edge.day);
+    root.setAttribute('data-zoom', phase);
+  }
+  function zoomEase(k) { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }
+  // Zoom draws the same coordinates through a viewBox, with the card showing that box one-to-one.
+  function setFrame(origin, span, zoom) {
+    var svg = $('.rp-svg'), plot = $('.rp-plot'), dates = $('.rp-dates'), host = scrollerEl();
+    if (!svg) return;
+    var W = svg._W, H = svg._H, viewW = svg._viewW || span;
+    svg._zoom = !!zoom;
+    if (zoom) {
+      svg._vb = { x: origin, w: span };
+      svg.setAttribute('viewBox', origin.toFixed(2) + ' 0 ' + span.toFixed(2) + ' ' + H);
+      svg.style.width = viewW + 'px';
+      if (plot) plot.style.width = viewW + 'px';
+      if (dates) { dates.style.width = viewW + 'px'; dates.style.marginLeft = '0'; dates.style.marginRight = '0'; }
+      wantScroll = 0;
+      if (host) host.scrollLeft = 0;
+    } else {
+      svg._vb = { x: 0, w: W };
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.style.width = W + 'px';
+      if (plot) plot.style.width = W + 'px';
+      if (dates) { dates.style.width = W + 'px'; dates.style.marginLeft = '0'; dates.style.marginRight = '0'; }
+    }
+  }
+  function showZoom(k, towardStart) {
+    var svg = $('.rp-svg');
+    if (!svg) return;
+    var W = svg._W, viewW = svg._viewW, span = viewW + (W - viewW) * k;
+    setFrame(towardStart ? 0 : W - span, span, true);
+  }
+  function restorePan(scroll) {
+    setFrame(0, 0, false);
+    setScroll(scroll || 0);
+  }
+  function beginZoom(t) {
+    var svg = $('.rp-svg');
+    if (!svg || svg._W - svg._viewW < 2) return;
+    phase = 'out';
+    phaseAt = t;
+    showZoom(0, false);
   }
 
   // draw: the line runs in and the bars rise on the first view, and the counters ease once.
@@ -1478,9 +1532,10 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     light(-1);
     root.classList.add('rp-drawn');
     root.classList.remove('rp-replaying');
+    if (reduced || !days.length) { syncView(16, true); return; }
     if (host) setScroll(Math.max(0, host.scrollWidth - host.clientWidth));
-    syncView(16, true);
-    if (!reduced && days.length) endAt = performance.now() + END_HOLD;
+    beginZoom(performance.now());
+    syncView(16, false);
   }
   function playReplay() {
     anim++;
@@ -1510,30 +1565,45 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
   }
   function autoFrame(t) {
     autoRaf = requestAnimationFrame(autoFrame);
-    var host = scrollerEl();
-    if (!host || reduced) { autoLast = t; if (host && !playing) syncView(16, true); return; }
-    var max = Math.max(0, host.scrollWidth - host.clientWidth);
-    var dt;
-    if (playing || max < 2 || userBusy(t)) {
-      if (endAt && autoLast) endAt += t - autoLast;
-      dt = autoLast ? Math.min(48, t - autoLast) : 16;
-      autoLast = t;
-      if (!playing) syncView(dt, false);
+    var host = scrollerEl(), svg = $('.rp-svg');
+    if (!host || !svg) { autoLast = t; return; }
+    if (!autoLast) autoLast = t;
+    var dt = Math.min(48, t - autoLast);
+    autoLast = t;
+    if (reduced) { if (!playing) syncView(16, true); return; }
+    if (playing) return;
+    if (userBusy(t)) {
+      if (phase !== 'pan') phaseAt += dt;
+      syncView(dt, false);
       return;
     }
-    if (!autoLast) autoLast = t;
-    dt = Math.min(48, t - autoLast);
-    autoLast = t;
-    if (host.scrollLeft >= max - 1) {
-      if (!endAt) endAt = t + END_HOLD;
-      else if (t >= endAt) { endAt = 0; setScroll(0); }
-    } else {
-      endAt = 0;
-      var step = (max / PAN_MS) * dt;
-      if (host.scrollLeft + step >= max - 0.5) { setScroll(max); endAt = t + END_HOLD; }
-      else setScroll(host.scrollLeft + step);
+    if (phase === 'pan') {
+      var max = Math.max(0, host.scrollWidth - host.clientWidth);
+      if (max >= 2) {
+        if (host.scrollLeft >= max - 1) beginZoom(t);
+        else {
+          var step = (max / PAN_MS) * dt;
+          if (host.scrollLeft + step >= max - 0.5) { setScroll(max); beginZoom(t); }
+          else setScroll(host.scrollLeft + step);
+        }
+      }
+      if (phase === 'pan') { syncView(dt, false); return; }
     }
-    syncView(dt, false);
+    var k = zoomEase((t - phaseAt) / ZOOM_MS);
+    if (phase === 'out') {
+      showZoom(k, false);
+      syncView(dt, false);
+      if (t - phaseAt >= ZOOM_MS) { phase = 'hold'; phaseAt = t; }
+    } else if (phase === 'hold') {
+      showZoom(1, false);
+      syncView(dt, false);
+      if (t - phaseAt >= FULL_HOLD) { phase = 'in'; phaseAt = t; }
+    } else if (phase === 'in') {
+      showZoom(1 - k, true);
+      syncView(dt, false);
+      if (t - phaseAt >= ZOOM_MS) { phase = 'pan'; restorePan(0); syncView(dt, true); }
+    }
+    root.setAttribute('data-zoom', phase);
   }
 
 
@@ -1565,7 +1635,8 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
       ['Running ' + money(run), 'rc-run']].concat(view === 'all' ? parts(d).map(function (p) { return [p[0], 'rc-s' + (p[1] ? ' rp-' + p[1] : '')]; }) : []);
     c.innerHTML = lines.map(function (l) { return '<span class="rc ' + l[1] + '">' + esc(l[0]) + '</span>'; }).join('');
     c.hidden = false;
-    var pw = $('.rp-plot').clientWidth, x = svg._cx(j) / svg._W * pw, w = c.offsetWidth;
+    var b = svg._zoom && svg._vb ? svg._vb : { x: 0, w: svg._W || 1 };
+    var pw = $('.rp-plot').clientWidth, x = (svg._cx(j) - b.x) / (b.w || 1) * pw, w = c.offsetWidth;
     c.style.left = Math.max(4, Math.min(pw - w - 4, x - w / 2)) + 'px';
     var X = svg._cx(j).toFixed(1), g = svg.querySelector('.rp-guide'), pt = svg.querySelector('.rp-pt');
     g.setAttribute('x1', X); g.setAttribute('x2', X); g.classList.remove('off');
@@ -1576,7 +1647,8 @@ document.querySelectorAll('.calc[data-v2]').forEach(function (c) {
     if (playing) return;
     var svg = $('.rp-svg'), days = svg._days || [];
     if (!days.length) return;
-    var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / (r.width || 1) * (+svg.getAttribute('viewBox').split(' ')[2]);
+    var r = svg.getBoundingClientRect(), vb = (svg.getAttribute('viewBox') || '0 0 1').split(/\s+/);
+    var x = (+vb[0] || 0) + (e.clientX - r.left) / (r.width || 1) * (+vb[2] || 1);
     card(Math.max(0, Math.min(days.length - 1, Math.floor(x / svg._slot))));
   }
   function unpoint() {
