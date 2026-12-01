@@ -1,0 +1,1498 @@
+{
+  "schedule_last_checked": "2026-11-12",
+  "timezone": "America/New_York",
+  "sources": [
+    {
+      "name": "FOMC meeting calendars, statements, and minutes (2021–2027)",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "page_last_update_on_source": "October 28, 2026",
+      "dates_captured": 18,
+      "detail": "9 meetings from December 8–9, 2026 through December 7–8, 2027, each with a statement (2:00 p.m. ET, second day) and a press conference (2:30 p.m. ET, second day). Times from the official September 5, 2025 FOMC announcement. 2027 dates are tentative. The FOMC calendar page does not print minutes release dates. The 18 November and 30 December 2026 minutes (October 27–28 and December 8–9, 2026 meetings), at 2:00 p.m. ET, are printed on the Federal Reserve Board's November 2026 and December 2026 events calendars (https://www.federalreserve.gov/newsevents/2026-november.htm and https://www.federalreserve.gov/newsevents/2026-december.htm). Minutes for 2027 meetings were not listed on those calendars or the FOMC calendar, and were not inferred."
+    },
+    {
+      "name": "Federal Reserve Board November 2026 events calendar",
+      "url": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+      "page_last_update_on_source": "November 03, 2025",
+      "dates_captured": 1,
+      "detail": "Prints FOMC Minutes, Meeting of October 27-28, at 2:00 p.m. on 18 November 2026. Verified 12 November 2026, America/New_York."
+    },
+    {
+      "name": "Federal Reserve Board December 2026 events calendar",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "page_last_update_on_source": "June 24, 2025",
+      "dates_captured": 1,
+      "detail": "Prints FOMC Minutes, Meeting of December 8-9, at 2:00 p.m. on 30 December 2026. Verified 12 November 2026, America/New_York."
+    },
+    {
+      "name": "FOMC tentative meeting schedule for 2027 (press release)",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "dates_captured": 0,
+      "detail": "Used for the standing statement (2 p.m. ET) and press conference (2:30 p.m. ET) times, and to confirm the 2027 meeting dates already on the FOMC calendar. Meeting dates themselves are counted under the calendar source."
+    },
+    {
+      "name": "BLS schedule of releases for the Consumer Price Index",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "dates_captured": 14,
+      "detail": "14 CPI dates from Nov. 10, 2026 through Dec. 10, 2027 at 08:30 AM Eastern (timezone from BLS monthly calendars)."
+    },
+    {
+      "name": "BLS schedule of releases for the Producer Price Index",
+      "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "dates_captured": 14,
+      "detail": "14 PPI dates from Nov. 13, 2026 through Dec. 15, 2027 at 08:30 AM Eastern."
+    },
+    {
+      "name": "BLS schedule of releases for the Employment Situation",
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "dates_captured": 14,
+      "detail": "14 Employment Situation dates from Nov. 6, 2026 through Dec. 3, 2027 at 08:30 AM Eastern."
+    },
+    {
+      "name": "BLS November 2026 and December 2026 monthly calendars",
+      "url": "https://www.bls.gov/schedule/2026/11_sched_list.htm",
+      "dates_captured": 0,
+      "detail": "Used to confirm 'All times on calendar are Eastern Time.' December calendar: https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "name": "BEA 2026 full release schedule",
+      "url": "https://www.bea.gov/news/schedule/full",
+      "dates_captured": 4,
+      "detail": "Remaining national GDP and Personal Income and Outlays releases on Nov. 25, 2026 and Dec. 23, 2026 (two titles on each day). State and county releases omitted. Time 8:30 AM Eastern."
+    },
+    {
+      "name": "BEA 2027 release schedule",
+      "url": "https://www.bea.gov/news/schedule/next-year",
+      "dates_captured": 24,
+      "detail": "12 national GDP estimates and 12 Personal Income and Outlays releases, Jan. 28, 2027 through Dec. 22, 2027, at 8:30 AM Eastern. State and county releases omitted."
+    },
+    {
+      "name": "BEA online calendar (ICS) and machine-readable release dates",
+      "url": "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics",
+      "dates_captured": 0,
+      "detail": "ICS header is TZID:America/New_York. JSON at https://apps.bea.gov/API/signup/release_dates.json uses 13:30Z (EST) or 12:30Z (EDT), i.e. 8:30 AM ET."
+    },
+    {
+      "name": "Census Monthly Retail Trade release schedule (Advance Monthly Retail Trade Report)",
+      "url": "https://www.census.gov/retail/release_schedule.html",
+      "dates_captured": 14,
+      "detail": "14 Advance Monthly Sales dates from Nov. 17, 2026 through Dec. 15, 2027 at 8:30 a.m. Eastern. December 2027 data month TBA, omitted. Eastern Time confirmed on the Oct. 15, 2026 MARTS release ('FOR RELEASE AT 8:30 AM EDT')."
+    }
+  ],
+  "missing": [
+    {
+      "event": "FOMC Minutes for all 2027 meetings",
+      "reason": "The official FOMC calendar does not list minutes release dates for 2027 meetings (rechecked 12 November 2026, America/New_York). The 18 November and 30 December 2026 minutes are printed on the Federal Reserve Board’s November 2026 and December 2026 events calendars and are in the events list (not tentative). 2027 minutes dates were not listed on the FOMC calendar or on those Board month pages, and were not inferred.",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+      "event": "Advance Monthly Sales for Retail and Food Services, December 2027 (data month)",
+      "reason": "The Census Advance Monthly Retail Trade Report table lists this as 'To be announced at a later date.'",
+      "source_url": "https://www.census.gov/retail/release_schedule.html"
+    }
+  ],
+  "events": [
+    {
+      "id": "nfp-2026-11-06",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "October 2026",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2026-11-06T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2026-11-10",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "October 2026",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2026-11-10T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2026-11-13",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "October 2026",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2026-11-13T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2026-11-17",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "October 2026",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2026-11-17T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-minutes-2026-11-18",
+      "name": "FOMC Minutes",
+      "short": "FOMC minutes",
+      "category": "fomc-minutes",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "October 27–28, 2026",
+      "source_url": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+      "notes": "Release time 2:00 p.m. ET. Printed on the Federal Reserve Board's November 2026 events calendar (https://www.federalreserve.gov/newsevents/2026-november.htm) as 18 November 2026 at 2:00 p.m., “FOMC Minutes, Meeting of October 27-28” (page last update November 03, 2025; verified 12 November 2026, America/New_York).",
+      "datetime": "2026-11-18T14:00:00-05:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "gdp-second-2026-11-25",
+      "name": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+      "source_url": "https://www.bea.gov/news/schedule/full",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2026 full schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2026-11-25T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2026-11-25",
+      "name": "Personal Income and Outlays, October 2026",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, October 2026",
+      "source_url": "https://www.bea.gov/news/schedule/full",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2026 full schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2026-11-25T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2026-12-04",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "November 2026",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2026-12-04T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-statement-2026-12-09",
+      "name": "FOMC Statement",
+      "short": "FOMC",
+      "category": "fomc-statement",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "December 8–9, 2026",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": false,
+      "notes": "Statement time: 2 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar.",
+      "datetime": "2026-12-09T14:00:00-05:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "fomc-presser-2026-12-09",
+      "name": "FOMC Press Conference",
+      "short": "FOMC presser",
+      "category": "fomc-presser",
+      "reference": "December 8–9, 2026",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": false,
+      "notes": "Press conference time: 2:30 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar.",
+      "datetime": "2026-12-09T14:30:00-05:00",
+      "time_et": "2:30 PM ET"
+    },
+    {
+      "id": "cpi-2026-12-10",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "November 2026",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2026-12-10T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2026-12-15",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "November 2026",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2026-12-15T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2026-12-16",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "November 2026",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2026-12-16T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "gdp-third-2026-12-23",
+      "name": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "source_url": "https://www.bea.gov/news/schedule/full",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2026 full schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2026-12-23T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2026-12-23",
+      "name": "Personal Income and Outlays, November 2026",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, November 2026",
+      "source_url": "https://www.bea.gov/news/schedule/full",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2026 full schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2026-12-23T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-minutes-2026-12-30",
+      "name": "FOMC Minutes",
+      "short": "FOMC minutes",
+      "category": "fomc-minutes",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "December 8–9, 2026",
+      "source_url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "notes": "Release time 2:00 p.m. ET. Printed on the Federal Reserve Board's December 2026 events calendar (https://www.federalreserve.gov/newsevents/2026-december.htm) as 30 December 2026 at 2:00 p.m., “FOMC Minutes, Meeting of December 8-9” (page last update June 24, 2025; verified 12 November 2026, America/New_York).",
+      "datetime": "2026-12-30T14:00:00-05:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "nfp-2027-01-08",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "December 2026",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-01-08T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2027-01-13",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "December 2026",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-01-13T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-01-14",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "December 2026",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-01-14T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-01-15",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "December 2026",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-01-15T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-statement-2027-01-27",
+      "name": "FOMC Statement",
+      "short": "FOMC",
+      "category": "fomc-statement",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "January 26–27, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Statement time: 2 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-01-27T14:00:00-05:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "fomc-presser-2027-01-27",
+      "name": "FOMC Press Conference",
+      "short": "FOMC presser",
+      "category": "fomc-presser",
+      "reference": "January 26–27, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Press conference time: 2:30 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-01-27T14:30:00-05:00",
+      "time_et": "2:30 PM ET"
+    },
+    {
+      "id": "gdp-advance-2027-01-28",
+      "name": "GDP (Advance Estimate), 4th Quarter and Year 2026",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Advance Estimate), 4th Quarter and Year 2026",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-01-28T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-01-28",
+      "name": "Personal Income and Outlays, December 2026",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, December 2026",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-01-28T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-02-05",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "January 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-02-05T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2027-02-11",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "January 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-02-11T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-02-12",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "January 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-02-12T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-02-17",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "January 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-02-17T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "gdp-second-2027-02-25",
+      "name": "GDP (Second Estimate), 4th Quarter and Year 2026",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Second Estimate), 4th Quarter and Year 2026",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-02-25T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-02-25",
+      "name": "Personal Income and Outlays, January 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, January 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-02-25T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-03-05",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "February 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-03-05T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2027-03-10",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "February 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-03-10T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-03-12",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "February 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-03-12T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-03-16",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "February 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-03-16T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-statement-2027-03-17",
+      "name": "FOMC Statement",
+      "short": "FOMC",
+      "category": "fomc-statement",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "March 16–17, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Statement time: 2 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-03-17T14:00:00-04:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "fomc-presser-2027-03-17",
+      "name": "FOMC Press Conference",
+      "short": "FOMC presser",
+      "category": "fomc-presser",
+      "reference": "March 16–17, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Press conference time: 2:30 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-03-17T14:30:00-04:00",
+      "time_et": "2:30 PM ET"
+    },
+    {
+      "id": "gdp-third-2027-03-31",
+      "name": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 4th Quarter and Year 2026",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 4th Quarter and Year 2026",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-03-31T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-03-31",
+      "name": "Personal Income and Outlays, February 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, February 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-03-31T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-04-02",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "March 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-04-02T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2027-04-13",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "March 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-04-13T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-04-14",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "March 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-04-14T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-04-16",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "March 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-04-16T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-statement-2027-04-28",
+      "name": "FOMC Statement",
+      "short": "FOMC",
+      "category": "fomc-statement",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "April 27–28, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Statement time: 2 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-04-28T14:00:00-04:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "fomc-presser-2027-04-28",
+      "name": "FOMC Press Conference",
+      "short": "FOMC presser",
+      "category": "fomc-presser",
+      "reference": "April 27–28, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Press conference time: 2:30 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-04-28T14:30:00-04:00",
+      "time_et": "2:30 PM ET"
+    },
+    {
+      "id": "gdp-advance-2027-04-29",
+      "name": "GDP (Advance Estimate), 1st Quarter 2027",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Advance Estimate), 1st Quarter 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-04-29T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-04-29",
+      "name": "Personal Income and Outlays, March 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, March 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-04-29T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-05-07",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "April 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-05-07T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2027-05-12",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "April 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-05-12T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-05-13",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "April 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-05-13T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-05-14",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "April 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-05-14T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "gdp-second-2027-05-27",
+      "name": "GDP (Second Estimate) and Corporate Profits, 1st Quarter 2027",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Second Estimate) and Corporate Profits, 1st Quarter 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-05-27T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-05-27",
+      "name": "Personal Income and Outlays, April 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, April 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-05-27T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-06-04",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "May 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-06-04T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-statement-2027-06-09",
+      "name": "FOMC Statement",
+      "short": "FOMC",
+      "category": "fomc-statement",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "June 8–9, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Statement time: 2 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-06-09T14:00:00-04:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "fomc-presser-2027-06-09",
+      "name": "FOMC Press Conference",
+      "short": "FOMC presser",
+      "category": "fomc-presser",
+      "reference": "June 8–9, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Press conference time: 2:30 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-06-09T14:30:00-04:00",
+      "time_et": "2:30 PM ET"
+    },
+    {
+      "id": "cpi-2027-06-10",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "May 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-06-10T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-06-11",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "May 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-06-11T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-06-16",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "May 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-06-16T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "gdp-third-2027-06-25",
+      "name": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 1st Quarter 2027",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 1st Quarter 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-06-25T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-06-25",
+      "name": "Personal Income and Outlays, May 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, May 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-06-25T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-07-02",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "June 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-07-02T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2027-07-14",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "June 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-07-14T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-07-15",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "June 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-07-15T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-07-16",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "June 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-07-16T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-statement-2027-07-28",
+      "name": "FOMC Statement",
+      "short": "FOMC",
+      "category": "fomc-statement",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "July 27–28, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Statement time: 2 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-07-28T14:00:00-04:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "fomc-presser-2027-07-28",
+      "name": "FOMC Press Conference",
+      "short": "FOMC presser",
+      "category": "fomc-presser",
+      "reference": "July 27–28, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Press conference time: 2:30 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-07-28T14:30:00-04:00",
+      "time_et": "2:30 PM ET"
+    },
+    {
+      "id": "gdp-advance-2027-07-29",
+      "name": "GDP (Advance Estimate), 2nd Quarter 2027",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Advance Estimate), 2nd Quarter 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-07-29T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-07-29",
+      "name": "Personal Income and Outlays, June 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, June 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-07-29T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-08-06",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "July 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-08-06T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-08-10",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "July 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-08-10T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2027-08-11",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "July 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-08-11T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-08-16",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "July 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-08-16T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "gdp-second-2027-08-25",
+      "name": "GDP (Second Estimate) and Corporate Profits, 2nd Quarter 2027",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Second Estimate) and Corporate Profits, 2nd Quarter 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-08-25T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-08-25",
+      "name": "Personal Income and Outlays, July 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, July 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-08-25T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-09-03",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "August 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-09-03T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-09-10",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "August 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-09-10T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2027-09-14",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "August 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-09-14T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-statement-2027-09-15",
+      "name": "FOMC Statement",
+      "short": "FOMC",
+      "category": "fomc-statement",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "September 14–15, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Statement time: 2 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-09-15T14:00:00-04:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "fomc-presser-2027-09-15",
+      "name": "FOMC Press Conference",
+      "short": "FOMC presser",
+      "category": "fomc-presser",
+      "reference": "September 14–15, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Press conference time: 2:30 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-09-15T14:30:00-04:00",
+      "time_et": "2:30 PM ET"
+    },
+    {
+      "id": "retail-2027-09-16",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "August 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-09-16T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "gdp-third-2027-09-30",
+      "name": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 2nd Quarter 2027; State Consumer Spending, 2026",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 2nd Quarter 2027; State Consumer Spending, 2026",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-09-30T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-09-30",
+      "name": "Personal Income and Outlays, August 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, August 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-09-30T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-10-08",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "September 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-10-08T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2027-10-14",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "September 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-10-14T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-10-15",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "September 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-10-15T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-10-15",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "September 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-10-15T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-statement-2027-10-27",
+      "name": "FOMC Statement",
+      "short": "FOMC",
+      "category": "fomc-statement",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "October 26–27, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Statement time: 2 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-10-27T14:00:00-04:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "fomc-presser-2027-10-27",
+      "name": "FOMC Press Conference",
+      "short": "FOMC presser",
+      "category": "fomc-presser",
+      "reference": "October 26–27, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Press conference time: 2:30 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-10-27T14:30:00-04:00",
+      "time_et": "2:30 PM ET"
+    },
+    {
+      "id": "gdp-advance-2027-10-28",
+      "name": "GDP (Advance Estimate), 3rd Quarter 2027",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Advance Estimate), 3rd Quarter 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-10-28T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-10-28",
+      "name": "Personal Income and Outlays, September 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, September 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-10-28T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-11-05",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "October 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-11-05T08:30:00-04:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "cpi-2027-11-10",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "October 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-11-10T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-11-12",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "October 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-11-12T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-11-16",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "October 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-11-16T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "gdp-second-2027-11-24",
+      "name": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2027",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-11-24T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-11-24",
+      "name": "Personal Income and Outlays, October 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, October 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-11-24T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "nfp-2027-12-03",
+      "name": "Employment Situation",
+      "short": "NFP",
+      "category": "nfp",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "November 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "The Employment Situation (nonfarm payrolls and the unemployment rate). Release time 08:30 AM on the BLS schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-12-03T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "fomc-statement-2027-12-08",
+      "name": "FOMC Statement",
+      "short": "FOMC",
+      "category": "fomc-statement",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "December 7–8, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Statement time: 2 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-12-08T14:00:00-05:00",
+      "time_et": "2:00 PM ET"
+    },
+    {
+      "id": "fomc-presser-2027-12-08",
+      "name": "FOMC Press Conference",
+      "short": "FOMC presser",
+      "category": "fomc-presser",
+      "reference": "December 7–8, 2027",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source_name": "Board of Governors of the Federal Reserve System",
+      "related_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+      "tentative": true,
+      "notes": "Press conference time: 2:30 p.m. Eastern Time on the second day of each regularly scheduled meeting, as stated in the FOMC's September 5, 2025 announcement of the 2027 schedule. Meeting dates from the official FOMC calendar. The calendar notes that each 2027 meeting date is tentative until confirmed at the meeting immediately preceding it.",
+      "datetime": "2027-12-08T14:30:00-05:00",
+      "time_et": "2:30 PM ET"
+    },
+    {
+      "id": "cpi-2027-12-10",
+      "name": "Consumer Price Index",
+      "short": "CPI",
+      "category": "cpi",
+      "tier1_by": [
+        "MFFU"
+      ],
+      "reference": "November 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS CPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-12-10T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "ppi-2027-12-15",
+      "name": "Producer Price Index",
+      "short": "PPI",
+      "category": "ppi",
+      "reference": "November 2027",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "notes": "Release time 08:30 AM on the BLS PPI schedule. BLS monthly calendars state: All times on calendar are Eastern Time.",
+      "datetime": "2027-12-15T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "retail-2027-12-15",
+      "name": "Advance Monthly Sales for Retail and Food Services",
+      "short": "Retail Sales",
+      "category": "retail",
+      "reference": "November 2027",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "source_name": "U.S. Census Bureau",
+      "notes": "From the Census 'Advance Monthly Retail Trade Report' table, listed as 8:30 am. The Census Bureau's October 15, 2026 MARTS release is headed 'FOR RELEASE AT 8:30 AM EDT', confirming Eastern Time for this series. December 2027 (data month) was listed as 'To be announced' and is omitted.",
+      "datetime": "2027-12-15T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "gdp-third-2027-12-22",
+      "name": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2027",
+      "short": "GDP",
+      "category": "gdp",
+      "reference": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar (TZID:America/New_York) and BEA machine-readable release dates.",
+      "datetime": "2027-12-22T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    },
+    {
+      "id": "pce-2027-12-22",
+      "name": "Personal Income and Outlays, November 2027",
+      "short": "PCE",
+      "category": "pce",
+      "reference": "Personal Income and Outlays, November 2027",
+      "source_url": "https://www.bea.gov/news/schedule/next-year",
+      "source_name": "U.S. Bureau of Economic Analysis",
+      "notes": "Personal Income and Outlays includes PCE. Time 8:30 AM on the BEA 2027 schedule. Timezone America/New_York from the official BEA ICS calendar.",
+      "datetime": "2027-12-22T08:30:00-05:00",
+      "time_et": "8:30 AM ET"
+    }
+  ]
+}
