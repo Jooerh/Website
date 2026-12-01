@@ -59,9 +59,13 @@ s.appendChild(p);return s;
 }
 function when(iso){
 var t=new Date(iso);if(!iso||isNaN(t.getTime()))return '';
-var time=t.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
-if(t.toDateString()===(new Date()).toDateString())return time;
-return t.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' \u00b7 '+time;
+var now=new Date(),time=t.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+var day=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+var diff=Math.round((today-day)/864e5);
+if(diff===0)return 'Today '+time;
+if(diff===1)return 'Yesterday '+time;
+var o={month:'short',day:'numeric'};if(t.getFullYear()!==now.getFullYear())o.year='numeric';
+return t.toLocaleDateString(undefined,o)+', '+time;
 }
 function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'');if(v&&v.id&&v.token)return v;}catch(e){}return null;}
 function save(){try{if(chat)localStorage.setItem(KEY,JSON.stringify({id:chat.id,token:chat.token,last:chat.last||0,vt:chat.vt||0}));else localStorage.removeItem(KEY);}catch(e){}}
